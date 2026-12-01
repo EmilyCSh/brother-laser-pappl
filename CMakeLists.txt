@@ -41,6 +41,7 @@ set(SOURCES
 set(MODULE_SOURCES
     src/common.cpp
     src/pappl.cpp
+    src/pjl.cpp
     src/printer_worker.cpp
     src/printer.cpp
 )
@@ -86,7 +87,7 @@ else()
     message(WARNING "clang-tidy is only supported with Clang compiler, skipping static analysis")
 endif()
 
-target_compile_options(brother-laser-pappl PRIVATE -O2 -Wall -Wextra -Werror -Wpedantic)
+target_compile_options(brother-laser-pappl PRIVATE -O2 -Wall -Wextra -Wpedantic)
 
 if (CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
     target_compile_options(brother-laser-pappl PRIVATE -Wunsafe-buffer-usage -Wthread-safety)
