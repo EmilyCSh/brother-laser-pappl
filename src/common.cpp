@@ -9,6 +9,7 @@ module;
 #include <cstdint>
 #include <charconv>
 #include <cstddef>
+#include <iterator>
 #include <limits>
 #include <optional>
 #include <ranges>
@@ -29,9 +30,9 @@ template<class ByteIterator>
 [[nodiscard]] auto bytes_to_string(ByteIterator first, ByteIterator last) -> std::string {
     std::string value;
 
-    for (auto byte = first; byte != last; ++byte) {
-        value.push_back(static_cast<char>(std::to_integer<unsigned char>(*byte)));
-    }
+    std::ranges::transform(first, last, std::back_inserter(value), [](std::byte byte) -> char {
+        return static_cast<char>(std::to_integer<unsigned char>(byte));
+    });
 
     return value;
 }

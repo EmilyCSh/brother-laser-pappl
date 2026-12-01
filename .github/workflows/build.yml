@@ -26,10 +26,11 @@ jobs:
         uses: actions/checkout@v7
       - name: Setup CMake Environment
         run: |
-          cmake -G Ninja -Bbuild -DLINK_STATIC_PAPPL=ON -DLINK_EXPLICIT_LIBC++=ON .
+          cmake -G Ninja -Bbuild -DLINK_STATIC_PAPPL=ON -DLINK_EXPLICIT_LIBC++=ON -DBUILD_TESTS=ON .
       - name : CMake Build
         run: |
           cmake --build build -- -v
+          ctest --test-dir build --verbose
       - uses: actions/upload-artifact@v7
         with:
           name: brother-laser-pappl_${{ env.BRANCH_NAME }}-${{ env.COMMIT_ID }}
